@@ -1,5 +1,9 @@
 # Aircraft Equipment Fault Detection
 
+> Academic predictive-maintenance prototype | Python · scikit-learn · Streamlit
+
+**Verified evidence:** 29 unit tests passed; saved SVM reproduced 95.8% accuracy and 0.899 F1 on the committed preprocessed test set. These results do not establish operational aircraft safety.
+
 > Academic machine learning project undertaken during the HAL Helicopter Division internship. Original project attribution: Ullas T; guide Jagadesh G (as documented in the original README). Original collaborative contribution records are preserved in the [archived Git history](https://github.com/Ullas08/aircraft-equipment-fault-detection/tree/archive/original-history-2026-12-29). The current main branch is a consolidated project snapshot; it should not be interpreted as evidence of sole authorship.
 
 ## 1. Problem statement
@@ -14,6 +18,17 @@ The pipeline supports a reproducible synthetic dataset of 5,000 records and an o
 3. Tune six classification models with five-fold GridSearchCV using F1 as the scoring metric.
 4. Evaluate models on the test set, generate evaluation charts, and save the selected model.
 5. Present predictions and visualizations through Streamlit.
+
+### Project workflow
+
+```mermaid
+flowchart LR
+    A["Synthetic sensor telemetry"] --> B["Preprocess and split"]
+    B --> C["Compare six classifiers"]
+    C --> D["Select and evaluate model"]
+    D --> E["Saved model and metrics"]
+    E --> F["Streamlit dashboard"]
+```
 
 ## 4. Technologies
 Python, NumPy, pandas, scikit-learn, XGBoost, imbalanced-learn (SMOTE), Streamlit and pytest.
