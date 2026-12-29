@@ -46,7 +46,7 @@ The original project provides a dashboard at [Live Demo](https://hal-project-ull
 
 For the optional NASA workflow, obtain C-MAPSS from the [NASA Prognostics Data Repository](https://www.nasa.gov/content/prognostics-center-of-excellence-data-set-repository), extract `train_FD001.txt` into `data/raw/`, then run `python src/run_pipeline.py --dataset cmapss`.
 
-Run the included test suite with `pytest tests/ -v`. No new test execution is claimed here.
+Run the included test suite with `pytest tests/ -v`. The local test run is documented below.
 
 ## 6. Results
 The committed [metrics table](aircraft-fault-detection/reports/metrics_table.csv) records the following evaluation results (the CSV does not identify the dataset or run configuration):
@@ -72,11 +72,17 @@ SVM has the highest recorded F1 (0.899), narrowly below the 0.90 target, and its
 
 Additional saved figures: [precision-recall curve](aircraft-fault-detection/reports/pr_curve.png) and [feature importance](aircraft-fault-detection/reports/feature_importance.png).
 
+### Local verification (29 December 2026)
+- Ran `pytest tests/ -q`: **29 passed**, 10 warnings.
+- Streamlit dashboard startup passed.
+- Re-ran the saved SVM against the committed preprocessed test set (1,000 rows, 208 faults): accuracy 0.9580, precision 0.8990, recall 0.8990, F1 0.8990, ROC-AUC 0.9754. These match the recorded metrics to four decimal places.
+- Tested using Python 3.12, scikit-learn 1.8.0, Streamlit 1.60.0 and pytest 9.2.0. The saved estimator was serialized under scikit-learn 1.7.2; the run emitted a version warning, so matching the original version is preferable for reproduction. No new model training or independent operational dataset evaluation was performed.
+
 ## 7. Limitations and next steps
 - Synthetic training and evaluation data do not establish real-world aircraft fault detection performance.
 - Reproduce saved metrics with documented dataset provenance, split strategy and random seeds; verify preprocessing and resampling are isolated from the test set.
 - Check performance on unseen equipment and assess false negatives, calibration and model drift.
-- Independently verify the test pass rate and dashboard latency. This prototype is not intended for operational or safety-critical use.
+- Independently verify dashboard latency and validate performance on additional datasets. This prototype is not intended for operational or safety-critical use.
 
 ## 8. Repository structure
 
