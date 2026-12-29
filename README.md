@@ -79,7 +79,7 @@ SVM has the highest recorded F1 (0.899), narrowly below the 0.90 target, and its
 
 ### Recorded dashboard and evaluation plots
 
-![Dashboard screenshot](aircraft-fault-detection/reports/dashboard_screenshot.png)
+<img src="aircraft-fault-detection/reports/dashboard_screenshot.png" alt="Recorded predictive-maintenance dashboard" width="800">
 
 | Confusion matrices | ROC curves |
 | --- | --- |
