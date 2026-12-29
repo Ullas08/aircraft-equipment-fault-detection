@@ -1,6 +1,6 @@
 # Aircraft Equipment Fault Detection
 
-> Academic machine learning project undertaken during the HAL Helicopter Division internship. Original project attribution: Ullas T; guide Jagadesh G (as documented in the original README). See the repository contribution history for collaborators.
+> Academic machine learning project undertaken during the HAL Helicopter Division internship. Original project attribution: Ullas T; guide Jagadesh G (as documented in the original README). Original collaborative contribution records are preserved in the [archived Git history](https://github.com/Ullas08/aircraft-equipment-fault-detection/tree/archive/original-history-2026-12-29). The current main branch is a consolidated project snapshot; it should not be interpreted as evidence of sole authorship.
 
 ## 1. Problem statement
 Unexpected equipment faults can disrupt aircraft operations. This project explores how machine learning can classify potentially faulty equipment from sensor telemetry and support predictive maintenance research. It is an educational prototype, not an aviation-certified diagnostic system.
